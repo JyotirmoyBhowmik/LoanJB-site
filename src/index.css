@@ -5,15 +5,16 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #F9FAFB;
+  --color-canvas: #F8F8F5;
   --color-surface: #FFFFFF;
-  --color-subtle: #F2F4F7;
-  --color-ink: #111315;
-  --color-ink-secondary: #475467;
-  --color-ink-muted: #667085;
-  --color-rule: #E4E7EC;
-  --color-lapis: #1E3A8A;
-  --color-lapis-hover: #172E6E;
+  --color-subtle: #EFF1EC;
+  --color-ink: #141A16;
+  --color-ink-secondary: #435047;
+  --color-ink-muted: #647168;
+  --color-rule: #DFE4DC;
+  --color-forest: #2D5A36;
+  --color-forest-hover: #224729;
+  --color-teal-data: #0F766E;
 }
 
 @layer base {

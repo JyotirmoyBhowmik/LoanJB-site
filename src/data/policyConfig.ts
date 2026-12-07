@@ -1,6 +1,11 @@
 export interface PolicyConfig {
   ownerName: string;
   serviceName: string;
+  appPackage: string;
+  appVersion: string;
+  appCategory: string;
+  targetAudience: string;
+  repoUrl: string;
   domain: string;
   canonicalUrl: string;
   contactEmail: string;
@@ -9,10 +14,6 @@ export interface PolicyConfig {
   version: string;
   jurisdiction: string;
   responseDays: string;
-  storageMode: 'local-only' | 'optional-sync';
-  usesAnalytics: boolean;
-  usesCloudflare: boolean;
-  includesMobileApp: boolean;
 }
 
 export interface PolicySummaryItem {
@@ -41,273 +42,247 @@ export interface PolicySection {
   table?: DataInventoryRow[];
 }
 
-export const DEFAULT_POLICY_CONFIG: PolicyConfig = {
-  ownerName: 'Jyotirmoy B',
-  serviceName: 'Loan Tracker & Calculator',
+export const POLICY_CONFIG: PolicyConfig = {
+  ownerName: 'Jyotirmoy Bhowmik',
+  serviceName: 'LoanJB: EMI, Tax & SIP Tools',
+  appPackage: 'com.jyotirmoyb.loan',
+  appVersion: '3.0 (Build 3)',
+  appCategory: 'Tools',
+  targetAudience: '18 and older',
+  repoUrl: 'https://github.com/JyotirmoyBhowmik/LoanJB',
   domain: 'loan.jyotirmoyb.com',
   canonicalUrl: 'https://loan.jyotirmoyb.com/privacy',
-  contactEmail: 'privacy@jyotirmoyb.com',
+  contactEmail: 'jyotu.bhai@gmail.com',
   effectiveDate: 'December 7, 2026',
   lastUpdated: 'December 7, 2026',
-  version: '1.0',
-  jurisdiction: 'India & International Visitors',
+  version: '3.0',
+  jurisdiction: 'India (DPDP Act) & Worldwide Users',
   responseDays: '7 business days',
-  storageMode: 'local-only',
-  usesAnalytics: false,
-  usesCloudflare: true,
-  includesMobileApp: true,
 };
 
-export function getSummaryCommitments(config: PolicyConfig): PolicySummaryItem[] {
+export function getSummaryCommitments(): PolicySummaryItem[] {
   return [
     {
-      label: 'Collection',
-      headline: 'Minimal by design',
+      label: 'Offline-First',
+      headline: 'No account required',
       detail:
-        config.storageMode === 'local-only'
-          ? 'No account registration required. Figures you enter stay on your own device.'
-          : 'Only information you deliberately submit or authorize for sync is processed.',
+        'All functionality is available without sign-in or special access. Zero phone, PAN, Aadhaar, or bank credentials needed.',
     },
     {
-      label: 'Loan & Financial Data',
-      headline: 'Private & non-commercial',
+      label: 'Zero Telemetry & Ads',
+      headline: 'No ads or tracking SDKs',
       detail:
-        'Amortization figures, balances, and notes are never shared with lenders, brokers, or credit bureaus.',
+        'No advertising networks, no Advertising ID access, no analytics SDKs, no crash telemetry, and no data brokers.',
     },
     {
-      label: 'Tracking & Ads',
-      headline: config.usesAnalytics ? 'Aggregate metrics only' : 'Zero ad trackers',
-      detail: config.usesAnalytics
-        ? 'Only privacy-respecting, cookieless page counts are recorded; no ad networks or cross-site tracking.'
-        : 'No advertising pixels, behavioral profiling, third-party cookies, or data brokerage.',
+      label: 'On-Device Crypto',
+      headline: 'AES-256-GCM sandbox',
+      detail:
+        'Saved loans stay inside Android Room & DataStore. App Lock PINs, API keys, and .enc backups use AES-256-GCM.',
     },
     {
-      label: 'Your Control',
-      headline: 'Access & deletion anytime',
-      detail: `Clear local records immediately in your browser or email ${config.contactEmail} for assistance.`,
+      label: 'Cloud Backup Blocked',
+      headline: 'Instant local wipe',
+      detail:
+        'Android Auto Backup explicitly excludes LoanJB databases. Erase everything anytime under Profile → Reset All Local Data.',
     },
   ];
 }
 
 export function buildPolicySections(config: PolicyConfig): PolicySection[] {
-  const scopeSurface = config.includesMobileApp
-    ? `the web application at https://${config.domain}, this privacy page (${config.canonicalUrl}), and any companion personal tools or mobile builds distributed by ${config.ownerName}`
-    : `the website at https://${config.domain} and this privacy notice (${config.canonicalUrl}) operated by ${config.ownerName}`;
-
-  const storageDescription =
-    config.storageMode === 'local-only'
-      ? `All loan inputs—such as principal amounts, interest rates, tenure, payment logs, and custom notes—are processed client-side and stored exclusively in your device's local browser storage (localStorage or IndexedDB). ${config.ownerName} does not operate a central database that collects or inspects your saved financial figures.`
-      : `Loan inputs you enter—such as principal amounts, interest rates, tenure, payment logs, and notes—are stored locally in your browser by default. If you explicitly enable cloud backup or sign-in features, encrypted copies are stored only for the purpose of synchronizing your own records across your devices.`;
-
-  const analyticsParagraph = config.usesAnalytics
-    ? `We may record minimal, aggregated usage metrics (such as page views, viewport class, and referring domain) using privacy-focused, cookieless measurement so we can understand whether pages load reliably. These metrics never identify individual visitors and are never combined with your loan calculations.`
-    : `This site does not load third-party behavioral analytics, session-replay scripts, advertising pixels, or cross-site tracking tags. Your browsing activity on ${config.domain} is not profiled or monetized.`;
-
-  const infraList = [
-    `GitHub Pages (GitHub, Inc.): Hosts and serves the static HTML, CSS, and JavaScript files for ${config.domain}. GitHub may log technical connection metadata (such as IP address and request timestamp) to maintain service integrity and comply with legal obligations, governed by the GitHub Privacy Statement.`,
-  ];
-
-  if (config.usesCloudflare) {
-    infraList.push(
-      `Cloudflare, Inc.: Provides authoritative DNS resolution, TLS certificate termination, and edge DDoS protection for ${config.domain}. Transient routing metadata is processed in accordance with the Cloudflare Privacy Policy.`
-    );
-  }
-
-  infraList.push(
-    `Direct Email Providers: If you write to ${config.contactEmail}, your message is transmitted and stored through standard email infrastructure solely to respond to your inquiry.`
-  );
-
   const inventoryRows: DataInventoryRow[] = [
     {
-      category: 'Loan & Calculation Inputs',
-      examples: 'Principal, APR, tenure, EMI schedule, repayment notes',
-      purpose: 'Compute schedules and persist your personal workspace',
-      retention:
-        config.storageMode === 'local-only'
-          ? 'Local device only; until you clear site data'
-          : 'Until deleted by you or account closure',
+      category: 'Saved Loans, EMIs & Financial Inputs',
+      examples: 'Principal, APR, tenure, prepayments, tax inputs, savings goals',
+      purpose: 'Compute amortization schedules and persist personal workspace locally',
+      retention: 'On-device Room SQLite only; until deleted or app uninstalled',
     },
     {
-      category: 'Interface Preferences',
-      examples: 'Currency format, display density, reading preferences',
-      purpose: 'Remember display settings between visits',
-      retention: 'Local device only; until cleared',
+      category: 'Rate Overrides & Preferences',
+      examples: 'Custom interest rates, imported JSON bundles, bookmarks, theme',
+      purpose: 'Apply 4-tier offline rate resolution and display defaults',
+      retention: 'On-device Jetpack DataStore; resettable with one tap',
     },
     {
-      category: 'Direct Correspondence',
-      examples: 'Name, email address, inquiry details sent by you',
-      purpose: 'Answer privacy requests or technical support messages',
-      retention: 'Deleted within 90 days of resolution',
+      category: 'App Lock PIN & Optional API Keys',
+      examples: 'PBKDF2 PIN hash, user-supplied ExchangeRate/Metalprice/Twelve Data key',
+      purpose: 'Local device lock and optional user-initiated public quote fetch',
+      retention: 'Android Keystore AES-256-GCM EncryptedSharedPreferences',
     },
     {
-      category: 'Hosting & Edge Logs',
-      examples: 'IP address, HTTP headers, request timestamp',
-      purpose: 'Static delivery, TLS routing, and abuse prevention',
-      retention: 'Controlled by GitHub Pages / DNS host (typically 7–30 days)',
+      category: 'Optional Public Reference GET Requests',
+      examples: 'rates.json, schemes.json, taxslabs.json, articles.json, AMFI NAVAll.txt',
+      purpose: 'Refresh public RBI/MoF/CBDT benchmarks and mutual fund NAVs on demand',
+      retention: 'Read-only HTTP GET; zero personal inputs transmitted',
     },
+    {
+      category: 'Website Hosting & Direct Support Email',
+      examples: 'GitHub Pages / Cloudflare edge routing logs; emails sent by you',
+      purpose: 'Deliver this static privacy page securely and reply to inquiries',
+      retention: 'Host logs 7–30 days; support emails deleted within 90 days',
+    },
+  ];
+
+  const networkBullets = [
+    `Public rate and tax configuration files (rates.json, schemes.json, taxslabs.json, articles.json) from the configured public repository.`,
+    `Public daily mutual fund Net Asset Value (NAV) listings from AMFI (NAVAll.txt) via a streaming parser cached locally in Room.`,
+    `Optional public market quotes strictly when you explicitly supply your own personal API key for a supported provider (ExchangeRate-API, MetalpriceAPI, or Twelve Data).`,
   ];
 
   return [
     {
-      id: 'overview',
+      id: 'offline-no-account',
       number: '01',
-      title: 'Overview & Scope',
-      navLabel: 'Overview & Scope',
-      plainSummary: `This policy explains what data ${config.domain} touches (very little) and how ${config.ownerName} protects your personal financial inputs.`,
-      marginNoteTitle: 'Canonical Notice',
-      marginNoteBody: `Published at ${config.canonicalUrl} for transparent inspection by users, app stores, and OAuth verifiers.`,
+      title: 'Works Offline — No Account Required',
+      navLabel: 'Offline & No Account',
+      plainSummary:
+        'Every calculator in LoanJB works 100% offline with all functionality available without sign-in. You never share an email, phone number, PAN, Aadhaar, or bank details.',
+      marginNoteTitle: 'Google Play Package',
+      marginNoteBody: `${config.serviceName} (${config.appPackage}) · Version ${config.appVersion} · ${config.appCategory} category.`,
       paragraphs: [
-        `This Privacy Policy explains how ${config.ownerName} ("we", "us", or "the site owner") handles information in connection with ${scopeSurface}. Because financial calculations and personal loan details are inherently sensitive, this service is engineered around strict data minimization and transparency.`,
-        `By accessing https://${config.domain}, you acknowledge the practices described in this document. If you disagree with any part of this notice, you may discontinue use of the site and clear any locally stored browser data at any time without penalty.`,
+        `This Privacy Policy governs ${config.serviceName} (Android package ${config.appPackage}), developed and published independently by ${config.ownerName}, together with this official documentation website at https://${config.domain}. This notice is permanently published at ${config.canonicalUrl} and accessible directly inside the app under Profile → About, Privacy Policy & Terms.`,
+        `All functionality in LoanJB is available without sign-in or special access. You do not need to create an account or provide an email address, phone number, PAN, Aadhaar, or bank account credentials. Every loan, deposit, mutual fund, retirement, and income tax calculator works completely offline using bundled, versioned JSON configuration files.`,
       ],
     },
     {
-      id: 'collection',
+      id: 'zero-tracking',
       number: '02',
-      title: 'Information We Collect',
-      navLabel: 'Information Collected',
+      title: 'Zero Analytics, Ads, or Tracking',
+      navLabel: 'Zero Tracking & Ads',
       plainSummary:
-        config.storageMode === 'local-only'
-          ? 'We do not collect your loan numbers on a server. Only basic static-hosting logs and emails you voluntarily send reach external infrastructure.'
-          : 'We collect only the records you choose to sync, emails you send us directly, and standard static-hosting security logs.',
-      marginNoteTitle: 'No Credit Inquiries',
+        'LoanJB contains no ads, no Advertising ID access, no analytics SDKs, no crash telemetry, and no data brokers. Your numbers never leave your device.',
+      marginNoteTitle: 'Play Data Safety',
       marginNoteBody:
-        'We never request government IDs, bank account logins, PAN/SSN numbers, or credit bureau pulls.',
+        'All 14 Google Play Data Safety categories are officially declared Not Collected and Not Shared.',
       paragraphs: [
-        storageDescription,
-        `Beyond information you directly provide, visiting any static website hosted on GitHub Pages involves routine network requests that expose standard connection metadata (such as your IP address, browser user-agent, and requested URL) to our hosting and DNS providers so the page can be delivered securely.`,
+        `LoanJB contains no advertisements, no ad networks, no analytics SDKs, no crash-telemetry trackers, and no third-party data brokers. The app does not access the Google Advertising ID, hardware device identifiers, location, contacts, SMS messages, or behavioral usage profiles.`,
+        `Your income figures, loan amounts, EMI schedules, prepayment logs, tax simulations, and savings goals never leave your device. Local crash diagnostics (GlobalErrorHandler) are redacted of financial numbers and personal details and remain strictly in private local storage for your own inspection.`,
       ],
       table: inventoryRows,
     },
     {
-      id: 'usage',
+      id: 'optional-network',
       number: '03',
-      title: 'How Information Is Used',
-      navLabel: 'How Data Is Used',
+      title: 'Optional Network Requests (GET-Only Public Data)',
+      navLabel: 'Optional Network Calls',
       plainSummary:
-        'Information is used strictly to run loan calculations, keep your preferences intact, serve the site reliably, and reply if you email us.',
-      marginNoteTitle: 'Strict Purpose Limit',
+        'Network access is completely optional and can be turned off anytime under Profile → Data & Rates. When refreshed, LoanJB only performs read-only GET requests for public rates and AMFI NAVs.',
+      marginNoteTitle: 'Zero Uploads',
       marginNoteBody:
-        'Zero advertising targeting, zero automated lending decisions, and zero resale to financial institutions.',
+        'LoanJB never sends your saved loans, income, or personal parameters in any outbound network request.',
       paragraphs: [
-        `Any information processed in connection with ${config.serviceName} is used strictly for narrow, functional purposes:`,
+        `Network access in LoanJB is strictly optional and can be disabled at any time under Profile → Data & Rates. When enabled—or when you manually tap Refresh—LoanJB performs anonymous, read-only HTTPS GET requests exclusively to fetch public reference data:`,
       ],
-      bullets: [
-        `Performing interactive loan amortization, interest, prepayment, and repayment schedule calculations requested by you.`,
-        `Preserving your chosen interface preferences and locally saved entries across sessions on your device.`,
-        `Serving static assets over encrypted HTTPS connections and mitigating automated abuse or denial-of-service traffic.`,
-        `Responding to direct privacy, bug-report, or support inquiries sent voluntarily to ${config.contactEmail}.`,
-      ],
+      bullets: networkBullets,
     },
     {
-      id: 'storage-security',
+      id: 'local-encryption',
       number: '04',
-      title: 'Hosting, Storage & Security',
-      navLabel: 'Storage & Security',
+      title: 'Local-Only Storage & On-Device Encryption',
+      navLabel: 'Storage & Encryption',
       plainSummary:
-        'The site is served statically over HTTPS via GitHub Pages. Keeping your inputs on-device dramatically reduces breach exposure.',
-      marginNoteTitle: 'Static Architecture',
+        'Everything stays inside your private Android app sandbox. PIN hashes, optional API keys, and exported backups are encrypted with AES-256-GCM.',
+      marginNoteTitle: 'Hardware Keystore',
       marginNoteBody:
-        'Static hosting eliminates traditional server-side databases and reduces the attack surface for personal finance tools.',
+        'BackupCryptoEngine uses PBKDF2-HMAC-SHA256 + AES-256-GCM authenticated encryption with random salt and IV.',
       paragraphs: [
-        `This site is published as a static web application hosted on GitHub Pages${config.usesCloudflare ? ' behind Cloudflare DNS and edge TLS protection' : ''}. All traffic between your browser and ${config.domain} is encrypted in transit using HTTPS/TLS.`,
-        `While we adopt sound engineering hygiene—including minimal third-party script dependencies, strict transport encryption, and local-first state—no method of electronic transmission or client-side storage is 100% immune to risk. You are encouraged to keep your browser updated and avoid saving sensitive personal figures on shared or public computers.`,
+        `Saved loans, payment history, comparison scenarios, rate overrides, imported JSON update bundles, article bookmarks, and preferences are stored strictly inside your device's private Android app sandbox using Room SQLite (v5) and Jetpack DataStore.`,
+      ],
+      bullets: [
+        `Optional App Lock PIN hashes (PBKDF2-HMAC-SHA256) and optional user-supplied market API keys are encrypted on-device using Android Keystore AES-256-GCM (EncryptedSharedPreferences).`,
+        `Manual .enc backups that you choose to export are encrypted locally with a password you choose using PBKDF2-HMAC-SHA256 and AES-256-GCM via the zero-permission Android Storage Access Framework.`,
+        `PDF reports, CSV ledgers, and shareable text summaries are generated entirely on-device and shared only when you explicitly invoke the Android share sheet or file picker.`,
       ],
     },
     {
-      id: 'cookies',
+      id: 'cloud-backup-excluded',
       number: '05',
-      title: 'Cookies & Local Browser Storage',
-      navLabel: 'Cookies & Storage',
-      plainSummary: config.usesAnalytics
-        ? 'No ad cookies are set. Browser localStorage holds your preferences, and aggregate metrics run cookieless.'
-        : 'No tracking or advertising cookies are used. Browser localStorage is only used for your own saved preferences and entries.',
-      marginNoteTitle: 'Clearing Storage',
+      title: 'Android Cloud Backup Exclusion',
+      navLabel: 'Cloud Backup Exclusion',
+      plainSummary:
+        'LoanJB explicitly opts out of Android Google Drive Auto Backup and device-to-device transfers so your private financial database is never uploaded behind the scenes.',
+      marginNoteTitle: 'Explicit Manifest Rules',
       marginNoteBody:
-        'You can wipe all locally saved site data anytime via Browser Settings → Site Data → Clear.',
+        'Enforced via res/xml/backup_rules.xml and res/xml/data_extraction_rules.xml.',
       paragraphs: [
-        `We do not place third-party advertising cookies, retargeting beacons, or cross-site identifiers on your device. Where functional persistence is needed (for example, remembering your loan inputs or display preferences), the application uses standard browser storage APIs such as localStorage.`,
-        analyticsParagraph,
+        `Android Auto Backup and Device-to-Device transfer configuration files (backup_rules.xml and data_extraction_rules.xml) explicitly exclude LoanJB's Room database (loanjb_database*), Jetpack DataStore preferences, and Android Keystore encrypted preference files (loanjb_secure_prefs.xml).`,
+        `This safeguard ensures your personal financial records are never silently uploaded to unencrypted cloud backups without your deliberate action via password-encrypted manual export.`,
       ],
     },
     {
-      id: 'third-parties',
+      id: 'app-lock-screen',
       number: '06',
-      title: 'Third-Party Services & Disclosures',
-      navLabel: 'Third-Party Services',
+      title: 'App Lock & Screen Protection',
+      navLabel: 'App Lock & Security',
       plainSummary:
-        'We never sell or rent your data. Only essential hosting and DNS infrastructure providers handle routine web traffic.',
-      marginNoteTitle: 'Zero Brokerage',
+        'Protect your financial plans on shared devices with Biometric/PIN App Lock and FLAG_SECURE screenshot blocking. Biometric checks stay inside Android OS.',
+      marginNoteTitle: 'BiometricPrompt',
       marginNoteBody:
-        'Personal data is never sold, leased, or exchanged for monetary or advertising consideration.',
+        'LoanJB never accesses, reads, or stores raw fingerprint or face biometric templates.',
       paragraphs: [
-        `${config.ownerName} does not sell, rent, trade, or otherwise disclose your personal information to marketers, loan aggregators, or data brokers. Limited technical data passes through the following essential infrastructure providers solely to keep ${config.domain} accessible:`,
+        `Under Profile → Privacy & Security, you can enable Biometric / 4-digit PIN App Lock and Block Screenshots (WindowManager.LayoutParams.FLAG_SECURE) to prevent shoulder surfing, recent-apps thumbnail previews, and unintended screenshots on shared devices.`,
+        `Biometric authentication is delegated exclusively to Android's system BiometricPrompt API. LoanJB receives only a local pass/fail signal from Android and never accesses raw biometric data.`,
       ],
-      bullets: infraList,
     },
     {
-      id: 'retention',
+      id: 'audience-non-government',
       number: '07',
-      title: 'Data Retention & Deletion',
-      navLabel: 'Retention & Deletion',
+      title: 'Target Audience, Non-Government & Financial Disclosure',
+      navLabel: 'Audience & Disclosures',
       plainSummary:
-        'Local data stays only as long as you keep it in your browser. Support emails are purged within 90 days after resolution.',
-      marginNoteTitle: 'Self-Service Erasure',
-      marginNoteBody:
-        'Because workspace entries live on your device, clearing browser storage deletes them immediately with no server copies left behind.',
+        'LoanJB is designed for adults aged 18+. It is an independent personal finance calculator—not a government app, bank, NBFC, or lending platform.',
+      marginNoteTitle: 'Play Declarations',
+      marginNoteBody: `Target audience: ${config.targetAudience} · Non-government app · Educational calculator only.`,
       paragraphs: [
-        `We retain personal information only for as long as strictly necessary to fulfill the purpose for which it was provided:`,
-      ],
-      bullets: [
-        `Local browser entries remain under your sole control on your device until you delete them within the application or clear site data in your browser settings.`,
-        `Direct email correspondence sent to ${config.contactEmail} is retained only while resolving your question and is permanently deleted within 90 days of resolution, or earlier upon your written request.`,
-        `Automated infrastructure access logs maintained by GitHub Pages${config.usesCloudflare ? ' and Cloudflare' : ''} roll off automatically according to their respective retention schedules.`,
+        `${config.serviceName} is intended for adults aged ${config.targetAudience} and is not directed to children under 18. We do not knowingly collect personal information from minors.`,
+        `LoanJB is an independent educational planning tool. It is not affiliated with, endorsed by, or representative of the Reserve Bank of India (RBI), the Ministry of Finance, India Post, the Income Tax Department (CBDT), or any government entity. Benchmark rates and tax slabs are cited transparently from public official notifications. LoanJB does not originate, broker, or facilitate loans and does not provide SEBI-registered investment or tax advice.`,
       ],
     },
     {
-      id: 'rights',
+      id: 'website-hosting',
       number: '08',
-      title: 'Your Privacy Rights',
-      navLabel: 'Your Privacy Rights',
+      title: 'Static Website Hosting & Global Accessibility',
+      navLabel: 'Website & Cookies',
       plainSummary:
-        'Whether you are protected under GDPR, CCPA/CPRA, or India DPDP, you can access, correct, export, or erase any data held about you.',
-      marginNoteTitle: 'Global Standards',
-      marginNoteBody: `Applies equally across jurisdictions (${config.jurisdiction}) without restricting privacy rights by region.`,
+        'This read-only privacy page at loan.jyotirmoyb.com/privacy is hosted statically on GitHub Pages with no geo-restrictions, no ads, and no tracking cookies.',
+      marginNoteTitle: 'Read-Only Static Site',
+      marginNoteBody:
+        'Served globally over HTTPS via GitHub Pages and Cloudflare DNS with zero user database.',
       paragraphs: [
-        `Depending on your location—including under the European Union General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA/CPRA), and India's Digital Personal Data Protection Act (DPDP Act)—you have enforceable rights regarding your personal data. We extend these baseline rights to every visitor regardless of residence:`,
-      ],
-      bullets: [
-        `Right of Access & Portability: Request confirmation of whether any personal data about you is held and receive a copy in a structured, readable format.`,
-        `Right to Rectification: Ask to correct any inaccurate or incomplete personal details contained in direct correspondence.`,
-        `Right to Erasure: Request immediate deletion of emails or records we hold, and clear local device storage yourself at any time.`,
-        `Right to Withdraw Consent & Non-Discrimination: Withdraw any previously granted permission without facing degraded access or retaliatory terms.`,
+        `This read-only documentation website (${config.canonicalUrl}) is hosted statically on GitHub Pages (GitHub, Inc.) behind Cloudflare DNS and TLS encryption, accessible worldwide without geographical restrictions or login gates. Standard static-hosting infrastructure may process transient connection metadata (such as IP address and request timestamp) strictly to deliver pages securely and mitigate abuse.`,
+        `This website sets no advertising cookies, behavioral analytics scripts, or cross-site tracking pixels.`,
       ],
     },
     {
-      id: 'children-updates',
+      id: 'delete-data',
       number: '09',
-      title: "Children's Privacy & Policy Updates",
-      navLabel: 'Children & Updates',
+      title: 'How to Delete Your Data & Your Rights',
+      navLabel: 'Delete Data & Rights',
       plainSummary:
-        'This tool is not intended for children under 13. Whenever this policy changes, we update the effective date and version number right here.',
-      marginNoteTitle: 'Version History',
-      marginNoteBody: `Version ${config.version} · Published ${config.lastUpdated}. Future revisions will always preserve an explicit effective date.`,
+        'Delete everything in one tap inside Profile → Reset All Local Data, or via Android App Storage settings. You also hold full GDPR, CCPA, and India DPDP rights for any email correspondence.',
+      marginNoteTitle: 'Instant Control',
+      marginNoteBody:
+        'Zero server-side copies mean local deletion is immediate and permanent.',
       paragraphs: [
-        `${config.serviceName} is a general financial utility and is not directed to children under the age of 13 (or 16 in jurisdictions with higher digital consent thresholds). We do not knowingly collect personal information from minors. If you believe a child has submitted personal correspondence to ${config.contactEmail}, please notify us so we can delete it promptly.`,
-        `We may revise this Privacy Policy periodically to reflect changes in functionality, hosting infrastructure, or applicable law. Whenever material updates are made, we will update the "Last Updated" date and version identifier at the top of ${config.canonicalUrl}.`,
+        `Because all financial inputs remain strictly on your device, you hold immediate, self-service control over your data—aligned with India's Digital Personal Data Protection Act (DPDP Act), the EU GDPR, and the California CCPA/CPRA:`,
+      ],
+      bullets: [
+        `Inside LoanJB: Open Profile → Reset All Local Data to immediately erase saved loans, prepayment logs, rate overrides, imported bundles, cached AMFI NAVs, and preferences.`,
+        `Via Android System Settings: Open Settings → Apps → LoanJB → Storage → Clear storage, or uninstall LoanJB to permanently remove the entire sandbox.`,
+        `Direct Correspondence: Any support or privacy emails you send to ${config.contactEmail} are used solely to answer your inquiry and deleted within 90 days of resolution, or immediately upon your written request.`,
       ],
     },
     {
       id: 'contact',
       number: '10',
-      title: 'Contact & Data Requests',
-      navLabel: 'Contact & Requests',
-      plainSummary: `Reach ${config.ownerName} directly at ${config.contactEmail}. We aim to answer every privacy inquiry within ${config.responseDays}.`,
-      marginNoteTitle: 'Direct Accountability',
+      title: 'Developer Contact & Verification',
+      navLabel: 'Contact & Support',
+      plainSummary: `Reach ${config.ownerName} directly at ${config.contactEmail} or via GitHub Issues on the LoanJB repository. Replies typically arrive within ${config.responseDays}.`,
+      marginNoteTitle: 'Open Source Repo',
       marginNoteBody:
-        'Maintained personally without automated ticket walls—privacy requests go straight to the site owner.',
+        'Inspect source code, backup_rules.xml, and versioned JSON configs directly on GitHub.',
       paragraphs: [
-        `If you have questions about this Privacy Policy, wish to exercise a data access or deletion right, or need verification details regarding ${config.domain}, please contact the site owner directly using the details below. Every legitimate request receives a substantive reply within ${config.responseDays}.`,
+        `If you have questions about this Privacy Policy, Google Play Data Safety declarations, or how LoanJB handles offline storage and encryption, contact the developer directly using the details below or inspect the public repository at ${config.repoUrl}.`,
       ],
     },
   ];

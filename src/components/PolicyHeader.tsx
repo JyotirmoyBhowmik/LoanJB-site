@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 
+export type AppRoute = 'home' | 'privacy' | 'data-safety' | 'terms';
+
 interface PolicyHeaderProps {
-  domain: string;
-  onOpenCustomize: () => void;
+  activeRoute: AppRoute;
+  appPackage: string;
+  onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
-export function PolicyHeader({ domain, onOpenCustomize }: PolicyHeaderProps) {
+export function PolicyHeader({
+  activeRoute,
+  appPackage,
+  onNavigate,
+}: PolicyHeaderProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -28,58 +35,88 @@ export function PolicyHeader({ domain, onOpenCustomize }: PolicyHeaderProps) {
     };
   }, []);
 
+  const navLinkClass = (isActive: boolean) =>
+    `whitespace-nowrap shrink-0 text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D5A36] ${
+      isActive
+        ? 'text-[#2D5A36] underline underline-offset-8 decoration-[#2D5A36]/50'
+        : 'text-[#435047] hover:text-[#141A16] hover:underline underline-offset-8 decoration-[#C7D0C5]'
+    }`;
+
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#E4E7EC] bg-[#F9FAFB]/92 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-[#DFE4DC] bg-[#F8F8F5]/92 backdrop-blur-md">
       <div
-        className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#1E3A8A] transition-transform duration-75"
+        className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#2D5A36] transition-transform duration-75"
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-3.5">
         <a
-          href="#top"
-          className="font-serif text-lg font-medium tracking-tight text-[#111315] whitespace-nowrap shrink-0 transition-colors hover:text-[#1E3A8A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('home');
+          }}
+          className="font-serif text-xl font-medium tracking-tight text-[#141A16] whitespace-nowrap shrink-0 transition-colors hover:text-[#2D5A36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D5A36]"
         >
-          {domain}
+          LoanJB
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475467]"
+          className="hidden md:flex items-center gap-7"
         >
           <a
-            href="#summary"
-            className="whitespace-nowrap shrink-0 hover:text-[#111315] hover:underline underline-offset-4 decoration-[#CBD5E1] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
+            }}
+            className={navLinkClass(activeRoute === 'home')}
           >
-            Summary
+            Overview
           </a>
           <a
-            href="#overview"
-            className="whitespace-nowrap shrink-0 hover:text-[#111315] hover:underline underline-offset-4 decoration-[#CBD5E1] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
+            href="/#screenshots"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home', 'screenshots');
+            }}
+            className={navLinkClass(false)}
           >
-            Policy
+            Screenshots
           </a>
           <a
-            href="#rights"
-            className="whitespace-nowrap shrink-0 hover:text-[#111315] hover:underline underline-offset-4 decoration-[#CBD5E1] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
+            href="/privacy"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('privacy');
+            }}
+            className={navLinkClass(activeRoute === 'privacy')}
           >
-            Your Rights
+            Privacy Policy
           </a>
           <a
-            href="#contact"
-            className="whitespace-nowrap shrink-0 hover:text-[#111315] hover:underline underline-offset-4 decoration-[#CBD5E1] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
+            href="/data-safety"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('data-safety');
+            }}
+            className={navLinkClass(
+              activeRoute === 'data-safety' || activeRoute === 'terms'
+            )}
           >
-            Contact
+            Safety &amp; Terms
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={onOpenCustomize}
-          className="whitespace-nowrap shrink-0 rounded-lg bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#172E6E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] cursor-pointer min-h-[40px]"
+        <a
+          href={`https://play.google.com/store/apps/details?id=${appPackage}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-[#2D5A36] px-4 py-2 font-mono text-xs font-medium text-white transition-colors duration-150 hover:bg-[#224729] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D5A36] min-h-[40px]"
         >
-          Customize &amp; Export
-        </button>
+          {appPackage}
+        </a>
       </div>
     </header>
   );
