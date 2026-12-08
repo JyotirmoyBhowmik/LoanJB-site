@@ -3,6 +3,8 @@ name: Deploy LoanJB Website to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -26,16 +28,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
-      - name: Build static website (/, /privacy, /data-safety, /terms & CNAME)
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build & prerender static site
         run: npm run build
+      - name: Run Lighthouse CI audit (Performance, Accessibility, SEO >= 90)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
       - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
+import { Language, UI_STRINGS } from '../data/i18n';
+import { PolicyConfig } from '../data/policyConfig';
 
 export type AppRoute = 'home' | 'privacy' | 'data-safety' | 'terms';
 
 interface PolicyHeaderProps {
   activeRoute: AppRoute;
-  appPackage: string;
+  config: PolicyConfig;
+  lang: Language;
   onNavigate: (route: AppRoute, hash?: string) => void;
 }
 
 export function PolicyHeader({
   activeRoute,
-  appPackage,
+  config,
+  lang,
   onNavigate,
 }: PolicyHeaderProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const t = UI_STRINGS[lang];
 
   useEffect(() => {
     const updateProgress = () => {
@@ -38,12 +43,12 @@ export function PolicyHeader({
   const navLinkClass = (isActive: boolean) =>
     `whitespace-nowrap shrink-0 text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D5A36] ${
       isActive
-        ? 'text-[#2D5A36] underline underline-offset-8 decoration-[#2D5A36]/50'
-        : 'text-[#435047] hover:text-[#141A16] hover:underline underline-offset-8 decoration-[#C7D0C5]'
+        ? 'text-[#2D5A36] underline underline-offset-8 decoration-[#2D5A36]/60'
+        : 'text-[#3D4A41] hover:text-[#141A16] hover:underline underline-offset-8 decoration-[#C7D0C5]'
     }`;
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#DFE4DC] bg-[#F8F8F5]/92 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-[#DFE4DC] bg-[#F8F8F5]/95 backdrop-blur-md">
       <div
         className="pointer-events-none fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-[#2D5A36] transition-transform duration-75"
         style={{ transform: `scaleX(${scrollProgress})` }}
@@ -56,7 +61,7 @@ export function PolicyHeader({
             e.preventDefault();
             onNavigate('home');
           }}
-          className="font-serif text-xl font-medium tracking-tight text-[#141A16] whitespace-nowrap shrink-0 transition-colors hover:text-[#2D5A36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2D5A36]"
+          className="font-serif text-xl font-medium tracking-tight text-[#141A16] whitespace-nowrap shrink-0 transition-colors hover:text-[#2D5A36]"
         >
           LoanJB
         </a>
@@ -73,7 +78,7 @@ export function PolicyHeader({
             }}
             className={navLinkClass(activeRoute === 'home')}
           >
-            Overview
+            {t.navOverview}
           </a>
           <a
             href="/#screenshots"
@@ -83,7 +88,7 @@ export function PolicyHeader({
             }}
             className={navLinkClass(false)}
           >
-            Screenshots
+            {t.navScreenshots}
           </a>
           <a
             href="/privacy"
@@ -93,7 +98,7 @@ export function PolicyHeader({
             }}
             className={navLinkClass(activeRoute === 'privacy')}
           >
-            Privacy Policy
+            {t.navPrivacy}
           </a>
           <a
             href="/data-safety"
@@ -105,18 +110,31 @@ export function PolicyHeader({
               activeRoute === 'data-safety' || activeRoute === 'terms'
             )}
           >
-            Safety &amp; Terms
+            {t.navSafetyTerms}
           </a>
         </nav>
 
-        <a
-          href={`https://play.google.com/store/apps/details?id=${appPackage}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-[#2D5A36] px-4 py-2 font-mono text-xs font-medium text-white transition-colors duration-150 hover:bg-[#224729] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D5A36] min-h-[40px]"
-        >
-          {appPackage}
-        </a>
+        {config.storeUrl ? (
+          <a
+            href={config.storeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-[#2D5A36] px-4 py-2 font-mono text-xs font-medium text-white transition-colors duration-150 hover:bg-[#224729] min-h-[40px]"
+          >
+            {config.appPackage}
+          </a>
+        ) : (
+          <a
+            href="/privacy"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('privacy');
+            }}
+            className="inline-flex items-center whitespace-nowrap shrink-0 rounded-lg bg-[#2D5A36] px-4 py-2 font-mono text-xs font-medium text-white transition-colors duration-150 hover:bg-[#224729] min-h-[40px]"
+          >
+            {config.appPackage}
+          </a>
+        )}
       </div>
     </header>
   );

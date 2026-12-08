@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';"
+    />
     <title>LoanJB: EMI, Tax &amp; SIP Tools — Offline Indian Loan &amp; Wealth Planner</title>
     <meta
       name="description"
-      content="LoanJB: EMI, Tax & SIP Tools (com.jyotirmoyb.loan) is a 100% offline-first Indian EMI, loan prepayment, deposit, mutual fund, retirement, and income tax planner for Android. Zero accounts, zero ads, zero tracking."
+      content="LoanJB: EMI, Tax &amp; SIP Tools (com.jyotirmoyb.loan) is a 100% offline-first Indian EMI, loan prepayment, deposit, mutual fund, retirement, and income tax planner for Android. Zero accounts, zero ads, zero tracking."
     />
     <link rel="canonical" href="https://loan.jyotirmoyb.com/" />
-    <link rel="icon" type="image/jpeg" href="/assets/aistudio/Gemini_Generated_Image_l0jnz7l0jnz7l0jn_6fd78421.jpg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#2D5A36" />
+    <meta property="og:site_name" content="LoanJB" />
     <meta property="og:title" content="LoanJB: EMI, Tax &amp; SIP Tools" />
     <meta
       property="og:description"
@@ -17,16 +26,62 @@
     />
     <meta property="og:url" content="https://loan.jyotirmoyb.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://loan.jyotirmoyb.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LoanJB: EMI, Tax &amp; SIP Tools — Offline Indian Loan &amp; Wealth Planner for Android" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta name="twitter:title" content="LoanJB: EMI, Tax &amp; SIP Tools" />
+    <meta
+      name="twitter:description"
+      content="100% offline-first Android loan, EMI, deposit, mutual fund, and Indian income tax planner. Zero ads, zero accounts, zero tracking."
     />
+    <meta name="twitter:image" content="https://loan.jyotirmoyb.com/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "LoanJB: EMI, Tax & SIP Tools",
+            "alternateName": "LoanJB",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Android",
+            "softwareVersion": "4.0",
+            "url": "https://loan.jyotirmoyb.com/",
+            "image": "https://loan.jyotirmoyb.com/icon-512.png",
+            "screenshot": "https://loan.jyotirmoyb.com/assets/screenshots/home-loan-graph.webp",
+            "description": "100% offline-first Indian loan amortization, deposit, mutual fund, retirement, and income tax planner built on deterministic BigDecimal accounting with zero accounts, zero ads, and zero tracking.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            },
+            "author": {
+              "@id": "https://loan.jyotirmoyb.com/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://loan.jyotirmoyb.com/#organization",
+            "name": "Jyotirmoy Bhowmik — LoanJB",
+            "url": "https://loan.jyotirmoyb.com/",
+            "logo": "https://loan.jyotirmoyb.com/icon-512.png",
+            "sameAs": [
+              "https://github.com/JyotirmoyBhowmik/LoanJB"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "support@jyotirmoyb.com",
+              "contactType": "customer support"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#F8F8F5] text-[#141A16] antialiased selection:bg-[#2D5A36]/15 selection:text-[#2D5A36]">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

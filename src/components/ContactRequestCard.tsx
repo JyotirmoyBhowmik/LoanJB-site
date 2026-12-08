@@ -1,5 +1,5 @@
 import { ExternalLink, Mail } from 'lucide-react';
-import { PolicyConfig } from '../data/policyConfig';
+import { CONTACT_EMAIL, PolicyConfig } from '../data/policyConfig';
 
 interface ContactRequestCardProps {
   config: PolicyConfig;
@@ -10,24 +10,24 @@ export function ContactRequestCard({ config }: ContactRequestCardProps) {
     <div className="mt-6">
       <dl className="grid grid-cols-1 gap-x-8 gap-y-5 rounded-xl border border-[#DFE4DC] bg-white p-6 sm:grid-cols-2">
         <div>
-          <dt className="text-xs font-medium text-[#647168]">Developer</dt>
+          <dt className="text-xs font-medium text-[#535F57]">Developer</dt>
           <dd className="mt-1 text-sm font-medium text-[#141A16]">
             {config.ownerName}
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-medium text-[#647168]">
+          <dt className="text-xs font-medium text-[#535F57]">
             Google Play App Name &amp; Package
           </dt>
           <dd className="mt-1 text-sm font-medium text-[#141A16]">
             {config.serviceName}
           </dd>
-          <dd className="mt-0.5 font-mono text-xs text-[#435047]">
+          <dd className="mt-0.5 font-mono text-xs text-[#3D4A41]">
             {config.appPackage} · v{config.appVersion}
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-medium text-[#647168]">
+          <dt className="text-xs font-medium text-[#535F57]">
             Canonical Privacy URL
           </dt>
           <dd className="mt-1 font-mono text-xs text-[#2D5A36] break-all">
@@ -40,21 +40,21 @@ export function ContactRequestCard({ config }: ContactRequestCardProps) {
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-medium text-[#647168]">
+          <dt className="text-xs font-medium text-[#535F57]">
             Developer Support Email
           </dt>
           <dd className="mt-1 text-sm font-medium text-[#2D5A36] break-all">
             <a
-              href={`mailto:${config.contactEmail}`}
+              href={`mailto:${CONTACT_EMAIL}`}
               className="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
             >
               <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{config.contactEmail}</span>
+              <span>{CONTACT_EMAIL}</span>
             </a>
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-medium text-[#647168]">
+          <dt className="text-xs font-medium text-[#535F57]">
             Source Repository &amp; Issues
           </dt>
           <dd className="mt-1 font-mono text-xs text-[#2D5A36] break-all">
@@ -70,11 +70,11 @@ export function ContactRequestCard({ config }: ContactRequestCardProps) {
           </dd>
         </div>
         <div>
-          <dt className="text-xs font-medium text-[#647168]">
+          <dt className="text-xs font-medium text-[#535F57]">
             Target Audience &amp; Response Time
           </dt>
           <dd className="mt-1 text-sm text-[#141A16] tabular-nums">
-            18+ · Replies within {config.responseDays}
+            {config.targetAudience} · Replies within {config.responseDays}
           </dd>
         </div>
       </dl>

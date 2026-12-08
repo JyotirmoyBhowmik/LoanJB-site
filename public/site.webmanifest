@@ -1,0 +1,25 @@
+{
+  "name": "LoanJB: EMI, Tax & SIP Tools",
+  "short_name": "LoanJB",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F8F8F5",
+  "theme_color": "#2D5A36",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

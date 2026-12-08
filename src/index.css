@@ -1,3 +1,9 @@
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "tailwindcss";
 
 @theme {
@@ -9,12 +15,12 @@
   --color-surface: #FFFFFF;
   --color-subtle: #EFF1EC;
   --color-ink: #141A16;
-  --color-ink-secondary: #435047;
-  --color-ink-muted: #647168;
+  --color-ink-secondary: #3D4A41;
+  --color-ink-muted: #535F57;
   --color-rule: #DFE4DC;
   --color-forest: #2D5A36;
   --color-forest-hover: #224729;
-  --color-teal-data: #0F766E;
+  --color-teal-data: #0F6E66;
 }
 
 @layer base {
@@ -23,6 +29,12 @@
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

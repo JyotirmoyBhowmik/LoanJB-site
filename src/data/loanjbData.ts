@@ -1,5 +1,4 @@
-export const LOANJB_APP_ICON =
-  '/assets/aistudio/Gemini_Generated_Image_l0jnz7l0jnz7l0jn_6fd78421.jpg';
+export const LOANJB_APP_ICON = '/assets/icon-112.webp';
 
 export type ScreenshotCategory =
   | 'all'
@@ -15,6 +14,8 @@ export interface AppScreenshot {
   category: Exclude<ScreenshotCategory, 'all'>;
   categoryLabel: string;
   src: string;
+  width: number;
+  height: number;
   highlights: string;
 }
 
@@ -26,7 +27,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Visual cost breakdown (Principal vs Interest), balance paydown curve, exact loan-free date, and floating-rate ±1% / ±2% stress testing with one-tap PDF and CSV export.',
     category: 'loans',
     categoryLabel: 'Loans & EMI',
-    src: '/assets/aistudio/screenshot_9_84e56442.png',
+    src: '/assets/screenshots/home-loan-graph.webp',
+    width: 540,
+    height: 1200,
     highlights: '₹60,060 EMI · 68m tenure · ±2% rate sensitivity',
   },
   {
@@ -36,7 +39,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Single offline workspace covering Wealth & Life Planners, 7 Loan & EMI tools (including Bank Staff Loan presets and FOIR eligibility), and Bank Deposits.',
     category: 'wealth',
     categoryLabel: 'Wealth & Tax',
-    src: '/assets/aistudio/screenshot_5_26b26ce7.png',
+    src: '/assets/screenshots/hub-loans.webp',
+    width: 540,
+    height: 1200,
     highlights: '20+ Offline Calculators · Zero Login',
   },
   {
@@ -46,7 +51,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Fixed Deposit, RD, Small Savings (PPF, SSY, NSC, SCSS), SIP/SWP/XIRR, AMFI Live NAV search, Old vs New Regime Income Tax, HRA, GST, and Advance Tax.',
     category: 'wealth',
     categoryLabel: 'Wealth & Tax',
-    src: '/assets/aistudio/screenshot_6_a3205cca.png',
+    src: '/assets/screenshots/hub-deposits-mf-tax.webp',
+    width: 540,
+    height: 1200,
     highlights: 'FD · PPF · SIP/XIRR · Income Tax & GST',
   },
   {
@@ -56,7 +63,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Dedicated rate presets and rules for Home, Personal, Vehicle, Education, Gold, Loan Against Property, Loan Against Securities/FD/MF, Business/MSME, and Credit Card EMI.',
     category: 'loans',
     categoryLabel: 'Loans & EMI',
-    src: '/assets/aistudio/screenshot_7_119c947e.png',
+    src: '/assets/screenshots/loan-categories.webp',
+    width: 540,
+    height: 1200,
     highlights: '9 Categories · RBI Benchmark Defaults',
   },
   {
@@ -66,7 +75,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Configure Step-Down EMI, pro-rata broken-period interest, processing fees, part-prepayments, moratorium period, Asset LTV, Floating Rate Repo timeline, PMAY subsidy, and Balance Transfer.',
     category: 'loans',
     categoryLabel: 'Loans & EMI',
-    src: '/assets/aistudio/screenshot_8_0fdc7d79.png',
+    src: '/assets/screenshots/advanced-emi.webp',
+    width: 540,
+    height: 1200,
     highlights: 'Step-Down · Repo+2.10% · LTV 74% · PMAY',
   },
   {
@@ -76,8 +87,10 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Every benchmark rate, small-savings scheme, and Income-tax Act 2025 slab is loaded from versioned JSON files with explicit verification dates and one-tap inspection.',
     category: 'transparency',
     categoryLabel: 'Transparency',
-    src: '/assets/aistudio/screenshot_11_ac869df6.png',
-    highlights: 'Version 3.0 · Verified Dec 2026 Sources',
+    src: '/assets/screenshots/about-sources.webp',
+    width: 540,
+    height: 1200,
+    highlights: 'Version 4.0 · Verified Dec 2026 Sources',
   },
   {
     id: 'share-summary',
@@ -86,7 +99,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Generate structured, human-readable text summaries of floating/step-down loan plans to share via Quick Share, Drive, or Messages—all computed locally on-device.',
     category: 'loans',
     categoryLabel: 'Loans & EMI',
-    src: '/assets/aistudio/screenshot_10_11cb4e5a.png',
+    src: '/assets/screenshots/share-summary.webp',
+    width: 540,
+    height: 1200,
     highlights: 'On-Device Share Sheet · PDF & CSV',
   },
   {
@@ -96,7 +111,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Calculate before you commit across Home, Personal, Auto, Education, Business, and Gold loans with upfront prepayment impact.',
     category: 'onboarding',
     categoryLabel: 'Onboarding',
-    src: '/assets/aistudio/screenshot_1_135afee3.png',
+    src: '/assets/screenshots/onboarding-emi.webp',
+    width: 540,
+    height: 1200,
     highlights: 'Indian Lakh/Crore Formatting',
   },
   {
@@ -106,7 +123,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Yearly and monthly amortization ledgers built on deterministic BigDecimal accounting so every schedule closes cleanly to ₹0.00.',
     category: 'onboarding',
     categoryLabel: 'Onboarding',
-    src: '/assets/aistudio/screenshot_2_62fcbbc8.png',
+    src: '/assets/screenshots/onboarding-ledger.webp',
+    width: 540,
+    height: 1200,
     highlights: 'Paise-Accurate Ledger',
   },
   {
@@ -116,7 +135,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       'Compare loan offers, model bank staff subsidized rates, and track savings and goals completely offline.',
     category: 'onboarding',
     categoryLabel: 'Onboarding',
-    src: '/assets/aistudio/screenshot_3_cef3aa57.png',
+    src: '/assets/screenshots/onboarding-hub.webp',
+    width: 540,
+    height: 1200,
     highlights: '100% Offline · Bank Staff Presets',
   },
   {
@@ -126,7 +147,9 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
       '20+ tools with no login needed. Save loans, track paid EMIs, and export PDF and CSV reports strictly inside your device sandbox.',
     category: 'onboarding',
     categoryLabel: 'Onboarding',
-    src: '/assets/aistudio/screenshot_4_68e73ebd.png',
+    src: '/assets/screenshots/onboarding-privacy.webp',
+    width: 540,
+    height: 1200,
     highlights: 'No Login Needed · Export PDF & CSV',
   },
 ];
@@ -207,7 +230,7 @@ export const CAPABILITY_MODULES: CapabilityModule[] = [
       'Every rate resolves transparently from User Overrides → Verified Remote Cache → Bundled JSON Defaults → Safe Fallback, secured entirely inside your private Android sandbox.',
     tools: [
       'Room SQLite (v5) + Jetpack DataStore local storage—zero backend servers',
-      'Android Keystore AES-256-GCM encryption for App Lock PIN & optional API keys',
+      'Android Keystore AES-256-GCM wrapper for App Lock PIN & optional API keys',
       'Password-encrypted .enc backups (PBKDF2-HMAC-SHA256 + AES-256-GCM)',
       'BiometricPrompt App Lock, FLAG_SECURE screenshot blocking & Auto Backup exclusion',
     ],
@@ -262,7 +285,7 @@ export const PLAY_DATA_SAFETY_SUMMARY = [
     question: 'Does your app collect or share any of the required user data types?',
     answer: 'No',
     detail:
-      'LoanJB has zero backend servers, zero user accounts, and zero analytics, crash, or ad SDKs. Every financial input, saved loan, prepayment log, and profile setting remains strictly inside the private on-device Android sandbox (Room SQLite + Jetpack DataStore + EncryptedSharedPreferences).',
+      'LoanJB has zero backend servers, zero user accounts, and zero analytics, crash, or ad SDKs. Every financial input, saved loan, prepayment log, and profile setting remains strictly inside the private on-device Android sandbox (Room SQLite + Jetpack DataStore + Android Keystore AES-256-GCM wrapper).',
   },
   {
     question: 'Is all of the user data collected by your app encrypted in transit?',

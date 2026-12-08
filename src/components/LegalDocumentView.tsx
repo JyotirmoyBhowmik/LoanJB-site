@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Printer } from 'lucide-react';
+import { Language, UI_STRINGS } from '../data/i18n';
 import {
   PLAY_DATA_SAFETY_CATEGORIES,
   PLAY_DATA_SAFETY_SUMMARY,
@@ -16,6 +17,8 @@ import { AppRoute } from './PolicyHeader';
 interface LegalDocumentViewProps {
   activeTab: Extract<AppRoute, 'privacy' | 'data-safety' | 'terms'>;
   config: PolicyConfig;
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
@@ -24,11 +27,15 @@ type ReadingMode = 'full' | 'summary';
 export function LegalDocumentView({
   activeTab,
   config,
+  lang,
+  onChangeLang,
   onNavigate,
 }: LegalDocumentViewProps) {
   const [readingMode, setReadingMode] = useState<ReadingMode>('full');
-  const [activeSectionId, setActiveSectionId] = useState<string>('offline-no-account');
+  const [activeSectionId, setActiveSectionId] =
+    useState<string>('offline-no-account');
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const t = UI_STRINGS[lang];
 
   const sections = useMemo(() => buildPolicySections(config), [config]);
   const commitments = useMemo(() => getSummaryCommitments(), []);
@@ -78,7 +85,7 @@ export function LegalDocumentView({
   };
 
   return (
-    <div className="print-full mx-auto max-w-6xl px-6 pt-12 pb-24 md:pt-16">
+    <div className="print-full mx-auto max-w-6xl px-6 pt-10 pb-24 md:pt-14">
       {/* Legal Document Sub-Navigation */}
       <div className="no-print mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#DFE4DC] pb-4">
         <div
@@ -86,48 +93,88 @@ export function LegalDocumentView({
           aria-label="Legal and compliance documents"
           className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[#EFF1EC] p-1"
         >
-          <button
-            type="button"
+          <a
+            href="/privacy"
             role="tab"
             aria-selected={activeTab === 'privacy'}
-            onClick={() => onNavigate('privacy')}
-            className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('privacy');
+            }}
+            className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
               activeTab === 'privacy'
                 ? 'bg-white text-[#141A16] shadow-2xs'
-                : 'text-[#435047] hover:text-[#141A16]'
+                : 'text-[#3D4A41] hover:text-[#141A16]'
             }`}
           >
             Privacy Policy
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="/data-safety"
             role="tab"
             aria-selected={activeTab === 'data-safety'}
-            onClick={() => onNavigate('data-safety')}
-            className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('data-safety');
+            }}
+            className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
               activeTab === 'data-safety'
                 ? 'bg-white text-[#141A16] shadow-2xs'
-                : 'text-[#435047] hover:text-[#141A16]'
+                : 'text-[#3D4A41] hover:text-[#141A16]'
             }`}
           >
             Play Data Safety
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="/terms"
             role="tab"
             aria-selected={activeTab === 'terms'}
-            onClick={() => onNavigate('terms')}
-            className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('terms');
+            }}
+            className={`whitespace-nowrap shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
               activeTab === 'terms'
                 ? 'bg-white text-[#141A16] shadow-2xs'
-                : 'text-[#435047] hover:text-[#141A16]'
+                : 'text-[#3D4A41] hover:text-[#141A16]'
             }`}
           >
             Terms &amp; Disclaimers
-          </button>
+          </a>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#EFF1EC] p-1"
+          >
+            <button
+              type="button"
+              aria-pressed={lang === 'en'}
+              onClick={() => onChangeLang('en')}
+              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-white text-[#141A16] shadow-2xs'
+                  : 'text-[#3D4A41] hover:text-[#141A16]'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              aria-pressed={lang === 'hi'}
+              onClick={() => onChangeLang('hi')}
+              className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                lang === 'hi'
+                  ? 'bg-white text-[#141A16] shadow-2xs'
+                  : 'text-[#3D4A41] hover:text-[#141A16]'
+              }`}
+            >
+              हिन्दी
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={handleCopyUrl}
@@ -140,7 +187,7 @@ export function LegalDocumentView({
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5 text-[#647168]" aria-hidden="true" />
+                <Copy className="h-3.5 w-3.5 text-[#535F57]" aria-hidden="true" />
                 <span>Copy Link</span>
               </>
             )}
@@ -150,39 +197,43 @@ export function LegalDocumentView({
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#CFD7CC] bg-white px-3 py-2 text-xs font-medium text-[#232D26] hover:bg-[#F8F8F5] cursor-pointer min-h-[38px]"
           >
-            <Printer className="h-3.5 w-3.5 text-[#647168]" aria-hidden="true" />
+            <Printer className="h-3.5 w-3.5 text-[#535F57]" aria-hidden="true" />
             <span>Print / PDF</span>
           </button>
         </div>
       </div>
 
+      {lang === 'hi' && t.hindiLegalNote && (
+        <p className="mb-8 rounded-lg border border-[#DFE4DC] bg-white px-4 py-3 text-xs leading-relaxed text-[#3D4A41]">
+          {t.hindiLegalNote}
+        </p>
+      )}
+
       {/* TAB 1: PRIVACY POLICY */}
       {activeTab === 'privacy' && (
         <>
           <section className="pb-10">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#647168]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#535F57]">
               <span>LoanJB Privacy Notice</span>
               <span aria-hidden="true">·</span>
-              <span>Effective {config.effectiveDate}</span>
+              <span className="tabular-nums">App version {config.appVersion}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-[#435047]">{config.appPackage}</span>
+              <span>Last updated {config.lastUpdated}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-[#435047]">{config.canonicalUrl}</span>
+              <span className="font-mono text-[#3D4A41]">{config.appPackage}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-[#3D4A41]">{config.canonicalUrl}</span>
             </div>
 
             <h1
               className="mt-4 max-w-3xl font-serif font-medium tracking-tight text-[#141A16] text-balance"
               style={{ fontSize: 'clamp(2.25rem, 4vw, 3.4rem)', lineHeight: 1.08 }}
             >
-              Privacy Policy
+              {t.privacyTitle}
             </h1>
 
-            <p className="mt-5 max-w-[68ch] text-base leading-relaxed text-[#435047] md:text-lg">
-              LoanJB is built to work privately and offline on your Android device. This
-              page explains in plain language what data{' '}
-              <span className="font-medium text-[#141A16]">{config.serviceName}</span>{' '}
-              stores locally, what optional public reference files it can fetch, and what
-              it never collects.
+            <p className="mt-5 max-w-[68ch] text-base leading-relaxed text-[#3D4A41] md:text-lg">
+              {t.privacyLead}
             </p>
           </section>
 
@@ -197,11 +248,11 @@ export function LegalDocumentView({
                     idx > 0 ? 'lg:border-l lg:border-[#DFE4DC] lg:pl-6' : ''
                   } ${idx < commitments.length - 1 ? 'lg:pr-6' : ''}`}
                 >
-                  <dt className="text-xs font-medium text-[#647168]">{item.label}</dt>
+                  <dt className="text-xs font-medium text-[#535F57]">{item.label}</dt>
                   <dd className="mt-1.5 font-serif text-base font-medium text-[#141A16]">
                     {item.headline}
                   </dd>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-[#435047]">
+                  <dd className="mt-1.5 text-sm leading-relaxed text-[#3D4A41]">
                     {item.detail}
                   </dd>
                 </div>
@@ -215,7 +266,7 @@ export function LegalDocumentView({
               className="no-print lg:sticky lg:top-24 lg:self-start"
             >
               <div className="mb-7">
-                <p className="text-xs font-medium text-[#647168]">Reading View</p>
+                <p className="text-xs font-medium text-[#535F57]">Reading View</p>
                 <div
                   role="tablist"
                   aria-label="Reading mode"
@@ -229,7 +280,7 @@ export function LegalDocumentView({
                     className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                       readingMode === 'full'
                         ? 'bg-white text-[#141A16] shadow-2xs'
-                        : 'text-[#435047] hover:text-[#141A16]'
+                        : 'text-[#3D4A41] hover:text-[#141A16]'
                     }`}
                   >
                     Full Policy
@@ -242,7 +293,7 @@ export function LegalDocumentView({
                     className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                       readingMode === 'summary'
                         ? 'bg-white text-[#141A16] shadow-2xs'
-                        : 'text-[#435047] hover:text-[#141A16]'
+                        : 'text-[#3D4A41] hover:text-[#141A16]'
                     }`}
                   >
                     Plain English
@@ -251,7 +302,7 @@ export function LegalDocumentView({
               </div>
 
               <nav aria-label="Policy sections">
-                <p className="text-xs font-medium text-[#647168]">Contents</p>
+                <p className="text-xs font-medium text-[#535F57]">Contents</p>
                 <ol className="mt-3 space-y-1">
                   {sections.map((section) => {
                     const isActive = activeSectionId === section.id;
@@ -262,12 +313,12 @@ export function LegalDocumentView({
                           className={`flex items-baseline gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors ${
                             isActive
                               ? 'bg-white font-medium text-[#2D5A36] shadow-2xs ring-1 ring-[#DFE4DC]'
-                              : 'text-[#435047] hover:text-[#141A16]'
+                              : 'text-[#3D4A41] hover:text-[#141A16]'
                           }`}
                         >
                           <span
                             className={`font-mono text-xs tabular-nums ${
-                              isActive ? 'text-[#2D5A36]' : 'text-[#8E9B92]'
+                              isActive ? 'text-[#2D5A36]' : 'text-[#535F57]'
                             }`}
                           >
                             {section.number}
@@ -305,7 +356,7 @@ export function LegalDocumentView({
 
                       {readingMode === 'summary' ? (
                         <div className="mt-4 rounded-xl border border-[#DFE4DC] bg-white p-5">
-                          <p className="text-xs font-medium text-[#647168]">
+                          <p className="text-xs font-medium text-[#535F57]">
                             Plain-English Summary
                           </p>
                           <p className="mt-2 text-[15px] leading-7 text-[#141A16]">
@@ -335,7 +386,7 @@ export function LegalDocumentView({
                           ))}
 
                           {section.bullets && (
-                            <ul className="mt-3 space-y-2.5 pl-5 list-disc marker:text-[#8E9B92]">
+                            <ul className="mt-3 space-y-2.5 pl-5 list-disc marker:text-[#535F57]">
                               {section.bullets.map((bullet, bIdx) => (
                                 <li key={bIdx} className="pl-1">
                                   {bullet}
@@ -348,7 +399,7 @@ export function LegalDocumentView({
                             <div className="mt-6 overflow-x-auto rounded-xl border border-[#DFE4DC] bg-white">
                               <table className="w-full border-collapse text-left text-sm">
                                 <thead>
-                                  <tr className="border-b border-[#DFE4DC] bg-[#F8F8F5] text-xs font-semibold text-[#435047]">
+                                  <tr className="border-b border-[#DFE4DC] bg-[#F8F8F5] text-xs font-semibold text-[#3D4A41]">
                                     <th scope="col" className="px-4 py-3">
                                       Category
                                     </th>
@@ -369,13 +420,13 @@ export function LegalDocumentView({
                                       <td className="px-4 py-3.5 font-medium text-[#141A16]">
                                         {row.category}
                                       </td>
-                                      <td className="px-4 py-3.5 text-[#435047]">
+                                      <td className="px-4 py-3.5 text-[#3D4A41]">
                                         {row.examples}
                                       </td>
-                                      <td className="px-4 py-3.5 text-[#435047]">
+                                      <td className="px-4 py-3.5 text-[#3D4A41]">
                                         {row.purpose}
                                       </td>
-                                      <td className="px-4 py-3.5 font-mono text-xs text-[#435047] tabular-nums">
+                                      <td className="px-4 py-3.5 font-mono text-xs text-[#3D4A41] tabular-nums">
                                         {row.retention}
                                       </td>
                                     </tr>
@@ -399,7 +450,7 @@ export function LegalDocumentView({
                       <p className="text-xs font-semibold text-[#141A16]">
                         {section.marginNoteTitle}
                       </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#647168]">
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#535F57]">
                         {section.marginNoteBody}
                       </p>
                     </aside>
@@ -415,25 +466,30 @@ export function LegalDocumentView({
       {activeTab === 'data-safety' && (
         <div className="space-y-12">
           <section className="border-b border-[#DFE4DC] pb-10">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#647168]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#535F57]">
               <span>Google Play Data Safety Declaration</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-[#435047]">{config.appPackage}</span>
+              <span className="tabular-nums">App version {config.appVersion}</span>
               <span aria-hidden="true">·</span>
-              <span>Last Verified {config.lastUpdated}</span>
+              <span>Last updated {config.lastUpdated}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-[#3D4A41]">{config.appPackage}</span>
             </div>
 
             <h1
               className="mt-4 max-w-3xl font-serif font-medium tracking-tight text-[#141A16] text-balance"
               style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.2rem)', lineHeight: 1.08 }}
             >
-              Google Play Data Safety
+              {t.dataSafetyTitle}
             </h1>
 
-            <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#435047]">
+            <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#3D4A41]">
               Official Data Safety disclosure mirroring our Google Play Console
-              declaration and <span className="font-mono text-xs text-[#141A16]">PLAY_DATA_SAFETY.md</span>{' '}
-              in the LoanJB Android repository.
+              declaration and{' '}
+              <span className="font-mono text-xs text-[#141A16]">
+                PLAY_DATA_SAFETY.md
+              </span>{' '}
+              in the LoanJB Android repository for app version {config.appVersion}.
             </p>
           </section>
 
@@ -450,10 +506,10 @@ export function LegalDocumentView({
                   <p className="text-sm font-medium text-[#141A16]">
                     {item.question}
                   </p>
-                  <p className="font-mono text-xs font-medium text-[#0F766E]">
+                  <p className="font-mono text-xs font-medium text-[#0F6E66]">
                     {item.answer}
                   </p>
-                  <p className="text-sm leading-relaxed text-[#435047]">
+                  <p className="text-sm leading-relaxed text-[#3D4A41]">
                     {item.detail}
                   </p>
                 </div>
@@ -468,7 +524,7 @@ export function LegalDocumentView({
             <div className="mt-5 overflow-x-auto rounded-xl border border-[#DFE4DC] bg-white">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#DFE4DC] bg-[#F8F8F5] text-xs font-semibold text-[#435047]">
+                  <tr className="border-b border-[#DFE4DC] bg-[#F8F8F5] text-xs font-semibold text-[#3D4A41]">
                     <th scope="col" className="px-5 py-3.5">
                       Google Play Data Category
                     </th>
@@ -489,13 +545,13 @@ export function LegalDocumentView({
                       <td className="px-5 py-4 font-medium text-[#141A16]">
                         {row.category}
                       </td>
-                      <td className="px-5 py-4 font-mono text-xs text-[#0F766E] whitespace-nowrap">
+                      <td className="px-5 py-4 font-mono text-xs text-[#0F6E66] whitespace-nowrap">
                         {row.collected}
                       </td>
-                      <td className="px-5 py-4 font-mono text-xs text-[#0F766E] whitespace-nowrap">
+                      <td className="px-5 py-4 font-mono text-xs text-[#0F6E66] whitespace-nowrap">
                         {row.shared}
                       </td>
-                      <td className="px-5 py-4 text-[#435047]">{row.notes}</td>
+                      <td className="px-5 py-4 text-[#3D4A41]">{row.notes}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -512,31 +568,34 @@ export function LegalDocumentView({
                 <dt className="font-serif text-base font-medium text-[#141A16]">
                   AES-256-GCM Encrypted Backups
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[#435047]">
+                <dd className="mt-2 text-sm leading-relaxed text-[#3D4A41]">
                   User-exported <span className="font-mono text-xs text-[#141A16]">.enc</span>{' '}
                   backup files are encrypted locally via{' '}
-                  <span className="font-mono text-xs text-[#141A16]">BackupCryptoEngine</span>{' '}
+                  <span className="font-mono text-xs text-[#141A16]">
+                    BackupCryptoEngine
+                  </span>{' '}
                   using PBKDF2-HMAC-SHA256, random 128-bit salt, random 96-bit IV, and
                   AES-256-GCM authenticated encryption.
                 </dd>
               </div>
               <div className="rounded-xl border border-[#DFE4DC] bg-white p-6">
                 <dt className="font-serif text-base font-medium text-[#141A16]">
-                  Hardware-Backed Key Storage
+                  Android Keystore AES-256-GCM Wrapper
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[#435047]">
-                  Optional user-supplied market API keys and App Lock PIN hashes live in{' '}
+                <dd className="mt-2 text-sm leading-relaxed text-[#3D4A41]">
+                  Optional user-supplied market API keys and App Lock PIN hashes are
+                  encrypted on-device using a dedicated{' '}
                   <span className="font-mono text-xs text-[#141A16]">
-                    EncryptedSharedPreferences
+                    Android Keystore AES-256-GCM wrapper
                   </span>{' '}
-                  backed by Android Keystore (<span className="font-mono text-xs">AES256_GCM</span>).
+                  backed by hardware security keys where supported.
                 </dd>
               </div>
               <div className="rounded-xl border border-[#DFE4DC] bg-white p-6">
                 <dt className="font-serif text-base font-medium text-[#141A16]">
                   Cloud Auto-Backup Exclusion
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[#435047]">
+                <dd className="mt-2 text-sm leading-relaxed text-[#3D4A41]">
                   <span className="font-mono text-xs text-[#141A16]">backup_rules.xml</span>{' '}
                   and{' '}
                   <span className="font-mono text-xs text-[#141A16]">
@@ -551,7 +610,7 @@ export function LegalDocumentView({
                 <dt className="font-serif text-base font-medium text-[#141A16]">
                   Biometric &amp; Screenshot Protection
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[#435047]">
+                <dd className="mt-2 text-sm leading-relaxed text-[#3D4A41]">
                   Optional <span className="font-mono text-xs text-[#141A16]">BiometricPrompt</span>{' '}
                   + 4-digit PIN lock and{' '}
                   <span className="font-mono text-xs text-[#141A16]">FLAG_SECURE</span>{' '}
@@ -568,25 +627,27 @@ export function LegalDocumentView({
       {activeTab === 'terms' && (
         <div className="space-y-12">
           <section className="border-b border-[#DFE4DC] pb-10">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#647168]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#535F57]">
               <span>Terms of Use &amp; Financial Disclaimer</span>
               <span aria-hidden="true">·</span>
-              <span>Effective {config.effectiveDate}</span>
+              <span className="tabular-nums">App version {config.appVersion}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-[#435047]">{config.appPackage}</span>
+              <span>Last updated {config.lastUpdated}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono text-[#3D4A41]">{config.appPackage}</span>
             </div>
 
             <h1
               className="mt-4 max-w-3xl font-serif font-medium tracking-tight text-[#141A16] text-balance"
               style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.2rem)', lineHeight: 1.08 }}
             >
-              Terms of Use &amp; Disclaimers
+              {t.termsTitle}
             </h1>
 
-            <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#435047]">
-              Plain-language terms governing the use of {config.serviceName} and this
-              documentation website. By installing or using LoanJB, you agree to the
-              terms below.
+            <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#3D4A41]">
+              Plain-language terms governing the use of {config.serviceName} (app version{' '}
+              {config.appVersion}) and this documentation website. By installing or using
+              LoanJB, you agree to the terms below.
             </p>
           </section>
 
@@ -613,7 +674,7 @@ export function LegalDocumentView({
                     <p key={pIdx}>{p}</p>
                   ))}
                   {sec.bullets && (
-                    <ul className="space-y-2.5 pl-5 list-disc marker:text-[#8E9B92]">
+                    <ul className="space-y-2.5 pl-5 list-disc marker:text-[#535F57]">
                       {sec.bullets.map((b, bIdx) => (
                         <li key={bIdx} className="pl-1">
                           {b}
